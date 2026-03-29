@@ -1,0 +1,83 @@
+# Chase Bill Pay workflow
+name: chase_bill_pay
+description: Add a payee and send a check via Chase Bill Pay
+domain: chase.com
+
+params:
+  payee_name: ""
+  account_number: ""
+  amount: ""
+  memo: ""
+  address: ""
+  city: ""
+  state: ""
+  zip: ""
+
+steps:
+  - action: navigate
+    target: "chase|https://secure.chase.com/web/auth/dashboard"
+    description: "Navigate to Chase dashboard"
+    wait_condition: "document.body.innerText.includes('Sign out')"
+    wait_timeout: 30
+
+  - action: click
+    target: "chase|Pay bills"
+    description: "Open Bill Pay"
+    wait_condition: "document.title.includes('Pay Bills')"
+    wait_timeout: 10
+
+  - action: click
+    target: "chase|Manage payees"
+    description: "Go to Manage Payees"
+    wait_condition: "document.body.innerText.includes('Add a payee')"
+
+  - action: click
+    target: "chase|Add a payee"
+    description: "Open Add Payee form"
+
+  - action: click
+    target: "chase|Get started"
+    description: "Start payee form"
+    wait_timeout: 5
+
+  - action: type
+    target: "chase|Payee name"
+    value: "{{payee_name}}"
+    description: "Enter payee name"
+    tier: native
+
+  - action: click
+    target: "chase|Next"
+    description: "Advance to account number"
+
+  - action: type
+    target: "chase|Account number"
+    value: "{{account_number}}"
+    description: "Enter account number"
+    tier: native
+
+  - action: type
+    target: "chase|Address"
+    value: "{{address}}"
+    description: "Enter payee address"
+    tier: native
+
+  - action: type
+    target: "chase|City"
+    value: "{{city}}"
+    tier: native
+
+  - action: type
+    target: "chase|ZIP"
+    value: "{{zip}}"
+    tier: native
+
+  - action: click
+    target: "chase|Next"
+    description: "Review payee"
+
+  - action: click
+    target: "chase|Add payee"
+    description: "Confirm add payee"
+    wait_condition: "document.body.innerText.includes('added')"
+    wait_timeout: 10

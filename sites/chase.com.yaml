@@ -1,0 +1,29 @@
+# Chase.com site profile
+domain: chase.com
+display_name: Chase Banking
+
+auth:
+  method: lp_extension  # uses LastPass extension autofill
+  vault_id: "4835153493614628550"
+  username_selector: "#userId-input-field-input"
+  password_selector: "#password-input-field-input"
+  submit_selector: "#signin-button"
+
+interaction:
+  default_tier: dom
+  overrides:
+    bill_pay_form: native  # MDS components need native OS input
+
+known_issues:
+  - id: ublock_blocks_cdn
+    description: "uBlock Origin blocks self-service-components scripts from asset.chase.com"
+    impact: "Bill Pay forms don't render"
+    workaround: "Launch Chrome with --disable-extensions-except or reload blocked scripts"
+  - id: spa_lazy_load
+    description: "Bill Pay is a lazy-loaded Angular micro-frontend"
+    impact: "Hash navigation doesn't trigger module load reliably"
+    workaround: "Click through SPA nav rather than direct URL navigation"
+
+workflows:
+  - bill_pay
+  - check_balance

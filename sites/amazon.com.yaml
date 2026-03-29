@@ -1,0 +1,28 @@
+# Amazon site profile
+domain: amazon.com
+display_name: Amazon
+
+auth:
+  method: lp_cli  # uses lpass CLI
+  vault_id: "2841888619344076051"
+  login_url: https://www.amazon.com/gp/sign-in.html
+  # Two-page flow: email first, then password
+  email_selector: "#ap_email"
+  password_selector: "#ap_password"
+  submit_selector: "#signInSubmit"
+
+interaction:
+  default_tier: dom
+  overrides:
+    fresh_cart: viewport  # Fresh items need CDP keyboard events
+
+sub_sites:
+  - name: Amazon Fresh
+    url_pattern: amazonfresh
+    search_url: "https://www.amazon.com/s?k={query}&i=amazonfresh"
+  - name: Whole Foods
+    url_pattern: wholefoods
+    search_url: "https://www.amazon.com/s?k={query}&i=wholefoods"
+
+workflows:
+  - grocery_order
